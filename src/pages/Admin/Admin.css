@@ -1,0 +1,266 @@
+.admin-wrapper {
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: #0b1329;
+  color: #ffffff;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-brand-icon {
+  font-size: 20px;
+}
+
+.admin-brand-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.admin-nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.admin-nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.admin-nav-link.active {
+  color: #facc15;
+  font-weight: bold;
+}
+
+.admin-card {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  padding: 40px;
+}
+
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  color: #0f172a;
+  margin: 0;
+  font-weight: bold;
+}
+
+.admin-plus-icon {
+  color: #7c3aed;
+  font-size: 24px;
+}
+
+.admin-form {
+  margin-bottom: 40px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.admin-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.admin-input,
+.admin-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.admin-input:focus,
+.admin-select:focus {
+  border-color: #2563eb;
+}
+
+.admin-image-group {
+  margin-bottom: 30px;
+}
+
+.admin-image-inputs {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.admin-file-btn {
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-file-status {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.admin-or-text {
+  font-size: 14px;
+  font-weight: bold;
+  color: #64748b;
+}
+
+.admin-url-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-preview-box {
+  margin-top: 15px;
+}
+
+.admin-preview-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.admin-submit-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.admin-submit-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.admin-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 30px 0;
+}
+
+.admin-manage-title {
+  font-size: 18px;
+  color: #0f172a;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.admin-empty-text {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.admin-table thead tr {
+  background-color: #f1f5f9;
+  text-align: left;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.admin-table th {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.admin-table th.text-right,
+.admin-table td.text-right {
+  text-align: right;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.td-title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.td-category {
+  color: #64748b;
+}
+
+.td-price {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.admin-delete-btn {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.admin-delete-btn:hover {
+  background-color: #dc2626;
+}
