@@ -1,66 +1,75 @@
-const ENDPOINTS = [
-  'https://router.huggingface.co/hf-inference/models/meta-llama/Meta-Llama-3-8B-Instruct',
-  'https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct',
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+const MODEL_CANDIDATES = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.8-flash',
 ];
 
-const parseHfResponse = async (response) => {
+const requestGeminiModel = async (apiKey, model, userQuery) => {
+  const endpoint = `${GEMINI_BASE_URL}/${model}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          role: 'user',
+          parts: [{ text: userQuery }],
+        },
+      ],
+    }),
+  });
+
   const rawText = await response.text();
   let data = null;
 
   try {
     data = rawText ? JSON.parse(rawText) : null;
   } catch {
-    throw new Error(rawText || `HTTP ${response.status}`);
+    throw new Error(`${response.status}: ${rawText || 'Invalid response from Gemini'}`);
   }
 
   if (!response.ok) {
-    const errMsg = data?.error || data?.message || `HTTP ${response.status}`;
-    throw new Error(errMsg);
+    const errMsg =
+      data?.error?.message || data?.error || data?.message || `HTTP ${response.status}`;
+    throw new Error(`${response.status}: ${errMsg}`);
   }
 
-  if (data?.error) {
-    throw new Error(data.error);
+  const parts = data?.candidates?.[0]?.content?.parts;
+  const reply = Array.isArray(parts)
+    ? parts
+        .map((part) => part?.text || '')
+        .join('')
+        .trim()
+    : '';
+
+  if (!reply) {
+    throw new Error('Empty response received from Gemini.');
   }
 
-  if (Array.isArray(data) && data[0]?.generated_text) {
-    return data[0].generated_text.trim();
-  }
-
-  if (data?.generated_text) {
-    return data.generated_text.trim();
-  }
-
-  return 'Model is loading or returned an empty response. Please try again.';
+  return reply;
 };
 
 export const askOmniStoreAI = async (userQuery) => {
-  const apiKey = import.meta.env.VITE_HF_API_KEY;
+  const apiKey =
+    import.meta.env.VITE_GEMINI_API_KEY || import.meta.env.VITE_HF_API_KEY;
 
   if (!apiKey) {
-    throw new Error('VITE_HF_API_KEY is missing in your .env file.');
+    throw new Error('VITE_GEMINI_API_KEY is missing in your .env file.');
   }
 
-  let lastError = null;
+  const errors = [];
 
-  for (const url of ENDPOINTS) {
+  for (const model of MODEL_CANDIDATES) {
     try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey.trim()}`,
-        },
-        body: JSON.stringify({
-          inputs: userQuery,
-          parameters: { max_new_tokens: 250, return_full_text: false },
-        }),
-      });
-
-      return await parseHfResponse(response);
+      return await requestGeminiModel(apiKey, model, userQuery);
     } catch (error) {
-      lastError = error;
+      errors.push(`${model} -> ${error.message}`);
     }
   }
 
-  throw new Error(lastError?.message || 'Failed to fetch from Hugging Face.');
+  throw new Error(errors.join(' | ') || 'Gemini request failed.');
 };
